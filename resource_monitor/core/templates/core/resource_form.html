@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <title>Add Resource</title>
+</head>
+<body class="bg-light p-5">
+    <div class="container" style="max-width: 500px;">
+        <div class="card shadow p-4">
+            <h3>Add New Resource</h3>
+            <form method="post">
+                {% csrf_token %}
+                <div class="mb-3">
+                    <label class="form-label">Resource Name</label>
+                    <input type="text" name="name" class="form-control" placeholder="e.g. Main Server" required>
+                </div>
+                <div class="mb-3">
+                    <label class="form-label">Type</label>
+                    <input type="text" name="type" class="form-control" placeholder="e.g. CPU or Database" required>
+                </div>
+                <div class="mb-3">
+                    <label class="form-label">Usage %</label>
+                    <input type="number" name="usage" class="form-control" min="0" max="100" required>
+                </div>
+                <div class="mb-3">
+                    <label class="form-label">Status</label>
+                    <select name="status" class="form-select">
+                        <option value="Healthy">Healthy</option>
+                        <option value="Warning">Warning</option>
+                        <option value="Critical">Critical</option>
+                    </select>
+                </div>
+                <button type="submit" class="btn btn-primary w-100">Save Resource</button>
+                <a href="{% url 'dashboard' %}" class="btn btn-link w-100 mt-2">Back to Dashboard</a>
+            </form>
+        </div>
+    </div>
+</body>
+</html>
